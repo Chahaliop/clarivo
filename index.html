@@ -85,6 +85,37 @@ summary::after{content:"";width:9px;height:9px;border-radius:50%;border:1px soli
 details[open] summary::after{background:var(--hi);border-color:var(--hi);box-shadow:0 0 12px var(--hi)}
 details p{color:var(--mauve);font-size:18px;line-height:1.6;padding:0 0 24px;max-width:680px}
 .method{font-size:14px;letter-spacing:.16em;color:var(--hi);margin-bottom:18px}
+
+/* APPLY: one question at a time */
+.ap{position:fixed;inset:0;z-index:50;background:rgba(20,10,25,.72);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.ap.open{opacity:1;pointer-events:auto}
+.apbox{width:min(640px,92vw);min-height:440px;background:var(--plum);border:1px solid rgba(238,232,221,.12);border-radius:28px;padding:44px clamp(22px,5vw,54px) 36px;position:relative;transform:translateY(24px) scale(.98);transition:transform .7s var(--ease);box-shadow:0 60px 120px -40px rgba(0,0,0,.8)}
+.ap.open .apbox{transform:none}
+.apx{position:absolute;right:22px;top:20px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(238,232,221,.2);background:none;color:var(--bone);font-size:18px;cursor:pointer}
+.aptrack{position:relative;height:2px;background:rgba(238,232,221,.1);border-radius:2px;margin:6px 0 40px}
+.aptrack i{position:absolute;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--mauve),var(--bone));border-radius:2px;transition:width .8s var(--ease)}
+.aptrack b{position:absolute;top:-4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--hi);box-shadow:0 0 14px var(--hi);transition:left .8s var(--ease)}
+.q{display:none}.q.on{display:block;animation:qin .7s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.q .k{font-size:13px;letter-spacing:.14em;color:var(--mauve)}
+.q h3{font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2;margin:10px 0 26px}
+.q input{width:100%;background:none;border:none;border-bottom:1px solid rgba(238,232,221,.25);color:var(--bone);font:inherit;font-size:22px;padding:10px 0;outline:none;transition:border-color .4s}
+.q input:focus{border-color:var(--hi)}
+.q input::placeholder{color:rgba(142,122,146,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid rgba(238,232,221,.22);border-radius:30px;padding:11px 18px;font-size:16px;cursor:pointer;transition:.35s var(--ease);user-select:none}
+.chip:hover{border-color:var(--bone)}
+.chip.sel{border-color:var(--hi);color:var(--hi);box-shadow:0 0 0 1px var(--hi) inset}
+.apnav{display:flex;justify-content:space-between;align-items:center;margin-top:38px}
+.apnav .back{background:none;border:none;color:var(--mauve);font:inherit;font-size:15px;cursor:pointer}
+.apnav .next{display:inline-flex;gap:10px;align-items:center;background:var(--bone);color:var(--plum);border:none;border-radius:30px;padding:13px 24px;font:inherit;font-size:16px;cursor:pointer;transition:.4s var(--ease)}
+.apnav .next:disabled{opacity:.3;cursor:default}
+.apnav .hint{color:var(--mauve);font-size:13px}
+.err{color:#e9a2a2;font-size:14px;margin-top:12px;min-height:18px}
+.done{text-align:center;padding-top:30px}
+.done .dot{width:16px;height:16px;border-radius:50%;background:var(--hi);margin:0 auto 30px;box-shadow:0 0 30px 8px rgba(221,242,71,.35);animation:breathe 2.4s infinite}
+.done h3{font-weight:400;font-size:clamp(26px,3.2vw,38px);margin-bottom:14px}
+.done p{color:var(--mauve);font-size:18px;line-height:1.6}
 /* HERO */
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 6vw 60px;text-align:center;position:relative}
 .hero .phone{width:min(300px,62vw);aspect-ratio:9/16;opacity:0;transform:translateY(40px) scale(.94);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease)}
@@ -171,7 +202,7 @@ footer small{color:var(--mauve)}
 </head>
 <body>
 
-<nav id="nav"><span class="wm">Clar<span class="i">ı</span>vo</span><a class="btn" href="#offer"><span class="d"></span>Apply</a></nav>
+<nav id="nav"><span class="wm">Clar<span class="i">ı</span>vo</span><a class="btn" href="#apply"><span class="d"></span>Apply</a></nav>
 
 <!-- 1 HERO (light, clear) -->
 <section class="light-hero" id="hero">
@@ -263,8 +294,26 @@ footer small{color:var(--mauve)}
   <p class="g reveal">Post every clip we send. If they don't beat your current Shorts, your second month is on us.</p>
   <div class="line" id="oline"></div>
   <div class="price reveal">Starting from $500 / month</div>
-  <a class="btn reveal" href="#"><span class="d"></span>Apply in 60 seconds</a>
+  <a class="btn reveal" href="#apply"><span class="d"></span>Apply in 60 seconds</a>
 </section>
+
+
+<!-- APPLY -->
+<div class="ap" id="ap" aria-hidden="true">
+ <form class="apbox" id="apform" novalidate>
+  <button type="button" class="apx" id="apx" aria-label="Close">×</button>
+  <div class="aptrack"><i id="apbar"></i><b id="apdot"></b></div>
+  <div class="q on" data-k="show"><div class="k">01 / 06</div><h3>Where do you publish?</h3><input name="show" placeholder="Your YouTube, podcast or website link" autocomplete="url"></div>
+  <div class="q" data-k="sells" data-chips="multi"><div class="k">02 / 06</div><h3>What do you sell?</h3><div class="chips"><span class="chip">Course</span><span class="chip">Coaching</span><span class="chip">Membership</span><span class="chip">Program or product</span><span class="chip">Sponsorships</span><span class="chip">Nothing yet</span></div></div>
+  <div class="q" data-k="often" data-chips="one"><div class="k">03 / 06</div><h3>How often do you post long videos?</h3><div class="chips"><span class="chip">Weekly or more</span><span class="chip">A few a month</span><span class="chip">Monthly</span><span class="chip">Rarely</span></div></div>
+  <div class="q" data-k="budget" data-chips="one"><div class="k">04 / 06</div><h3>What monthly budget feels right?</h3><div class="chips"><span class="chip">Under $500</span><span class="chip">$500 – $2,000</span><span class="chip">$2,000+</span><span class="chip">Not sure yet</span></div></div>
+  <div class="q" data-k="start" data-chips="one"><div class="k">05 / 06</div><h3>When would you like to start?</h3><div class="chips"><span class="chip">This week</span><span class="chip">Within 30 days</span><span class="chip">Just exploring</span></div></div>
+  <div class="q" data-k="contact"><div class="k">06 / 06</div><h3>Where should we reply?</h3><input name="name" placeholder="Your name" autocomplete="name" style="margin-bottom:18px"><input name="email" type="email" placeholder="Your email" autocomplete="email"></div>
+  <div class="q done" data-k="done"><div class="dot"></div><h3>Got it. Thank you.</h3><p>We'll look at your show and reply within 24 hours<br>with the first moment we'd clip.</p></div>
+  <div class="err" id="aperr"></div>
+  <div class="apnav" id="apnav"><button type="button" class="back" id="apback">Back</button><span class="hint">60 seconds</span><button type="submit" class="next" id="apnext">Next</button></div>
+ </form>
+</div>
 
 <footer><span class="wm">Clar<span class="i">ı</span>vo</span><small>© 2026 Clarivo</small></footer>
 
@@ -395,6 +444,37 @@ function tick(){cur+=(target-cur)*.09;line.style.strokeDashoffset=L-cur;
     nodeEls[i].setAttribute('fill',on?(s.classList.contains('key')?H:B):P);});
   requestAnimationFrame(tick);}
 addEventListener('scroll',jTarget,{passive:true});
+
+
+/* ===== APPLY FORM ===== */
+const AP=$('#ap'),qs=$$('#apform .q'),data={};let qi=0;
+function openAp(e){if(e)e.preventDefault();AP.classList.add('open');AP.setAttribute('aria-hidden','false');show(0);}
+function closeAp(){AP.classList.remove('open');AP.setAttribute('aria-hidden','true');}
+$$('a[href="#apply"]').forEach(a=>a.addEventListener('click',openAp));
+$('#apx').onclick=closeAp;AP.addEventListener('click',e=>{if(e.target===AP)closeAp()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAp()});
+function valid(i){const q=qs[i],k=q.dataset.k;
+  if(k==='show')return q.querySelector('input').value.trim().length>3;
+  if(k==='contact'){const em=q.querySelector('[name=email]').value.trim();return q.querySelector('[name=name]').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);}
+  if(q.dataset.chips)return q.querySelectorAll('.chip.sel').length>0;return true;}
+function show(i){qi=i;qs.forEach((q,j)=>q.classList.toggle('on',j===i));const n=qs.length-1,pc=Math.min(i,n)/n*100;
+  $('#apbar').style.width=pc+'%';$('#apdot').style.left=pc+'%';$('#aperr').textContent='';
+  $('#apnav').style.display=i>=n?'none':'flex';$('#apback').style.visibility=i?'visible':'hidden';
+  $('#apnext').textContent=i===n-1?'Send':'Next';$('#apnext').disabled=!valid(i);
+  const inp=qs[i].querySelector('input');if(inp)setTimeout(()=>inp.focus(),300);}
+qs.forEach(q=>{q.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(q.dataset.chips==='one')q.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.toggle('sel');
+    $('#apnext').disabled=!valid(qi);if(q.dataset.chips==='one')setTimeout(()=>{if(valid(qi))show(qi+1)},380);});
+  q.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>$('#apnext').disabled=!valid(qi)));});
+$('#apback').onclick=()=>show(Math.max(0,qi-1));
+$('#apform').addEventListener('submit',async e=>{e.preventDefault();if(!valid(qi))return;
+  if(qi<qs.length-2){show(qi+1);return;}
+  qs.forEach(q=>{const k=q.dataset.k;if(q.dataset.chips)data[k]=[...q.querySelectorAll('.chip.sel')].map(c=>c.textContent).join(', ');
+    else q.querySelectorAll('input').forEach(i=>data[i.name]=i.value.trim());});
+  const b=$('#apnext');b.disabled=true;b.textContent='Sending…';
+  try{const r=await fetch('https://formsubmit.co/ajax/chehelr963@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'New Clarivo application: '+data.show,_template:'table',_captcha:'false','Show':data.show,'Sells':data.sells,'Posts long videos':data.often,'Budget':data.budget,'Start':data.start,'Name':data.name,'Email':data.email})});
+    if(!r.ok)throw 0;show(qs.length-1);}
+  catch(_){b.disabled=false;b.textContent='Send';$('#aperr').textContent='Something went wrong. Please try again, or email chehelr963@gmail.com.';}});
 
 function buildAll(){buildTree();buildJourney();jTarget();}
 addEventListener('resize',buildAll);
