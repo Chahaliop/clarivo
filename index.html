@@ -490,7 +490,7 @@ $('#apform').addEventListener('submit',async e=>{e.preventDefault();if(!valid(qi
   const b=$('#apnext');b.disabled=true;b.textContent='Sending…';
   try{const r=await fetch('https://formsubmit.co/ajax/chehelr963@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:(call?'CALL BOOKED + ':'')+'New Clarivo application: '+data.show,_template:'table',_captcha:'false','Show':data.show,'Sells':data.sells,'Posts long videos':data.often,'Budget':data.budget,'Start':data.start,'Name':data.name,'Email':data.email,'Call':data.call})});
-    if(!r.ok)throw 0;
+    const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0;
     if(call)$('#donemsg').innerHTML='Your call request is in for <b>'+g('day')+', '+g('time').toLowerCase()+'</b>.<br>We\'ll email you the invite within 24 hours.';
     show(qs.length-1);}
   catch(_){b.disabled=false;b.textContent=call?'Book & send':'Send';$('#aperr').textContent='Something went wrong. Please try again, or email chehelr963@gmail.com.';}});
