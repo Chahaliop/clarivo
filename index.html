@@ -111,6 +111,8 @@ details p{color:var(--mauve);font-size:18px;line-height:1.6;padding:0 0 24px;max
 .apnav .next{display:inline-flex;gap:10px;align-items:center;background:var(--bone);color:var(--plum);border:none;border-radius:30px;padding:13px 24px;font:inherit;font-size:16px;cursor:pointer;transition:.4s var(--ease)}
 .apnav .next:disabled{opacity:.3;cursor:default}
 .apnav .hint{color:var(--mauve);font-size:13px}
+.callpick{display:none;margin-top:26px}.callpick.on{display:block;animation:qin .6s var(--ease)}
+.callpick .sub{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve);margin:4px 0 12px}.callpick .chips{margin-bottom:22px}
 .err{color:#e9a2a2;font-size:14px;margin-top:12px;min-height:18px}
 .done{text-align:center;padding-top:30px}
 .done .dot{width:16px;height:16px;border-radius:50%;background:var(--hi);margin:0 auto 30px;box-shadow:0 0 30px 8px rgba(221,242,71,.35);animation:breathe 2.4s infinite}
@@ -303,13 +305,17 @@ footer small{color:var(--mauve)}
  <form class="apbox" id="apform" novalidate>
   <button type="button" class="apx" id="apx" aria-label="Close">×</button>
   <div class="aptrack"><i id="apbar"></i><b id="apdot"></b></div>
-  <div class="q on" data-k="show"><div class="k">01 / 06</div><h3>Where do you publish?</h3><input name="show" placeholder="Your YouTube, podcast or website link" autocomplete="url"></div>
-  <div class="q" data-k="sells" data-chips="multi"><div class="k">02 / 06</div><h3>What do you sell?</h3><div class="chips"><span class="chip">Course</span><span class="chip">Coaching</span><span class="chip">Membership</span><span class="chip">Program or product</span><span class="chip">Sponsorships</span><span class="chip">Nothing yet</span></div></div>
-  <div class="q" data-k="often" data-chips="one"><div class="k">03 / 06</div><h3>How often do you post long videos?</h3><div class="chips"><span class="chip">Weekly or more</span><span class="chip">A few a month</span><span class="chip">Monthly</span><span class="chip">Rarely</span></div></div>
-  <div class="q" data-k="budget" data-chips="one"><div class="k">04 / 06</div><h3>What monthly budget feels right?</h3><div class="chips"><span class="chip">Under $500</span><span class="chip">$500 – $2,000</span><span class="chip">$2,000+</span><span class="chip">Not sure yet</span></div></div>
-  <div class="q" data-k="start" data-chips="one"><div class="k">05 / 06</div><h3>When would you like to start?</h3><div class="chips"><span class="chip">This week</span><span class="chip">Within 30 days</span><span class="chip">Just exploring</span></div></div>
-  <div class="q" data-k="contact"><div class="k">06 / 06</div><h3>Where should we reply?</h3><input name="name" placeholder="Your name" autocomplete="name" style="margin-bottom:18px"><input name="email" type="email" placeholder="Your email" autocomplete="email"></div>
-  <div class="q done" data-k="done"><div class="dot"></div><h3>Got it. Thank you.</h3><p>We'll look at your show and reply within 24 hours<br>with the first moment we'd clip.</p></div>
+  <div class="q on" data-k="show"><div class="k">01 / 07</div><h3>Where do you publish?</h3><input name="show" placeholder="Your YouTube, podcast or website link" autocomplete="url"></div>
+  <div class="q" data-k="sells" data-chips="multi"><div class="k">02 / 07</div><h3>What do you sell?</h3><div class="chips"><span class="chip">Course</span><span class="chip">Coaching</span><span class="chip">Membership</span><span class="chip">Program or product</span><span class="chip">Sponsorships</span><span class="chip">Nothing yet</span></div></div>
+  <div class="q" data-k="often" data-chips="one"><div class="k">03 / 07</div><h3>How often do you post long videos?</h3><div class="chips"><span class="chip">Weekly or more</span><span class="chip">A few a month</span><span class="chip">Monthly</span><span class="chip">Rarely</span></div></div>
+  <div class="q" data-k="budget" data-chips="one"><div class="k">04 / 07</div><h3>What monthly budget feels right?</h3><div class="chips"><span class="chip">Under $500</span><span class="chip">$500 – $2,000</span><span class="chip">$2,000+</span><span class="chip">Not sure yet</span></div></div>
+  <div class="q" data-k="start" data-chips="one"><div class="k">05 / 07</div><h3>When would you like to start?</h3><div class="chips"><span class="chip">This week</span><span class="chip">Within 30 days</span><span class="chip">Just exploring</span></div></div>
+  <div class="q" data-k="contact"><div class="k">06 / 07</div><h3>Where should we reply?</h3><input name="name" placeholder="Your name" autocomplete="name" style="margin-bottom:18px"><input name="email" type="email" placeholder="Your email" autocomplete="email"></div>
+  <div class="q" data-k="call" data-chips="call"><div class="k">07 / 07</div><h3>Want a quick call first?</h3>
+   <div class="chips" data-g="want"><span class="chip">Yes, book a 15-min call</span><span class="chip">No, just email me</span></div>
+   <div class="callpick" id="callpick"><div class="sub">Pick a day</div><div class="chips" data-g="day" id="calldays"></div>
+   <div class="sub">And a time <span id="calltz"></span></div><div class="chips" data-g="time"><span class="chip">Morning</span><span class="chip">Afternoon</span><span class="chip">Evening</span></div></div></div>
+  <div class="q done" data-k="done"><div class="dot"></div><h3>Got it. Thank you.</h3><p id="donemsg">We'll look at your show and reply within 24 hours<br>with the first moment we'd clip.</p></div>
   <div class="err" id="aperr"></div>
   <div class="apnav" id="apnav"><button type="button" class="back" id="apback">Back</button><span class="hint">60 seconds</span><button type="submit" class="next" id="apnext">Next</button></div>
  </form>
@@ -447,6 +453,9 @@ addEventListener('scroll',jTarget,{passive:true});
 
 
 /* ===== APPLY FORM ===== */
+const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+(()=>{const d=new Date(),out=[];while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}));}
+  $('#calldays').innerHTML=out.map(t=>'<span class="chip">'+t+'</span>').join('');$('#calltz').textContent=TZ?'('+TZ.replace(/_/g,' ')+' time)':'';})();
 const AP=$('#ap'),qs=$$('#apform .q'),data={};let qi=0;
 function openAp(e){if(e)e.preventDefault();AP.classList.add('open');AP.setAttribute('aria-hidden','false');show(0);}
 function closeAp(){AP.classList.remove('open');AP.setAttribute('aria-hidden','true');}
@@ -456,13 +465,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeAp()});
 function valid(i){const q=qs[i],k=q.dataset.k;
   if(k==='show')return q.querySelector('input').value.trim().length>3;
   if(k==='contact'){const em=q.querySelector('[name=email]').value.trim();return q.querySelector('[name=name]').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);}
+  if(k==='call'){const w=q.querySelector('[data-g=want] .sel');if(!w)return false;if(w.textContent.startsWith('No'))return true;
+    return !!(q.querySelector('[data-g=day] .sel')&&q.querySelector('[data-g=time] .sel'));}
   if(q.dataset.chips)return q.querySelectorAll('.chip.sel').length>0;return true;}
 function show(i){qi=i;qs.forEach((q,j)=>q.classList.toggle('on',j===i));const n=qs.length-1,pc=Math.min(i,n)/n*100;
   $('#apbar').style.width=pc+'%';$('#apdot').style.left=pc+'%';$('#aperr').textContent='';
   $('#apnav').style.display=i>=n?'none':'flex';$('#apback').style.visibility=i?'visible':'hidden';
   $('#apnext').textContent=i===n-1?'Send':'Next';$('#apnext').disabled=!valid(i);
   const inp=qs[i].querySelector('input');if(inp)setTimeout(()=>inp.focus(),300);}
-qs.forEach(q=>{q.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(q.dataset.chips==='one')q.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.toggle('sel');
+qs.forEach(q=>{q.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    if(q.dataset.chips==='call'){c.parentNode.querySelectorAll('.chip').forEach(x=>x!==c&&x.classList.remove('sel'));c.classList.toggle('sel');
+      const w=q.querySelector('[data-g=want] .sel');$('#callpick').classList.toggle('on',!!w&&w.textContent.startsWith('Yes'));
+      $('#apnext').textContent=w&&w.textContent.startsWith('Yes')?'Book & send':'Send';$('#apnext').disabled=!valid(qi);return;}
+    if(q.dataset.chips==='one')q.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.toggle('sel');
     $('#apnext').disabled=!valid(qi);if(q.dataset.chips==='one')setTimeout(()=>{if(valid(qi))show(qi+1)},380);});
   q.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>$('#apnext').disabled=!valid(qi)));});
 $('#apback').onclick=()=>show(Math.max(0,qi-1));
@@ -470,11 +485,15 @@ $('#apform').addEventListener('submit',async e=>{e.preventDefault();if(!valid(qi
   if(qi<qs.length-2){show(qi+1);return;}
   qs.forEach(q=>{const k=q.dataset.k;if(q.dataset.chips)data[k]=[...q.querySelectorAll('.chip.sel')].map(c=>c.textContent).join(', ');
     else q.querySelectorAll('input').forEach(i=>data[i.name]=i.value.trim());});
+  const g=x=>{const e=$('#apform [data-g='+x+'] .sel');return e?e.textContent:'';},call=g('want').startsWith('Yes');
+  data.call=call?g('day')+', '+g('time').toLowerCase()+(TZ?' ('+TZ+')':''):'No, email only';
   const b=$('#apnext');b.disabled=true;b.textContent='Sending…';
   try{const r=await fetch('https://formsubmit.co/ajax/chehelr963@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:'New Clarivo application: '+data.show,_template:'table',_captcha:'false','Show':data.show,'Sells':data.sells,'Posts long videos':data.often,'Budget':data.budget,'Start':data.start,'Name':data.name,'Email':data.email})});
-    if(!r.ok)throw 0;show(qs.length-1);}
-  catch(_){b.disabled=false;b.textContent='Send';$('#aperr').textContent='Something went wrong. Please try again, or email chehelr963@gmail.com.';}});
+      body:JSON.stringify({_subject:(call?'CALL BOOKED + ':'')+'New Clarivo application: '+data.show,_template:'table',_captcha:'false','Show':data.show,'Sells':data.sells,'Posts long videos':data.often,'Budget':data.budget,'Start':data.start,'Name':data.name,'Email':data.email,'Call':data.call})});
+    if(!r.ok)throw 0;
+    if(call)$('#donemsg').innerHTML='Your call request is in for <b>'+g('day')+', '+g('time').toLowerCase()+'</b>.<br>We\'ll email you the invite within 24 hours.';
+    show(qs.length-1);}
+  catch(_){b.disabled=false;b.textContent=call?'Book & send':'Send';$('#aperr').textContent='Something went wrong. Please try again, or email chehelr963@gmail.com.';}});
 
 function buildAll(){buildTree();buildJourney();jTarget();}
 addEventListener('resize',buildAll);
