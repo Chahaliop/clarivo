@@ -488,12 +488,12 @@ $('#apform').addEventListener('submit',async e=>{e.preventDefault();if(!valid(qi
   const g=x=>{const e=$('#apform [data-g='+x+'] .sel');return e?e.textContent:'';},call=g('want').startsWith('Yes');
   data.call=call?g('day')+', '+g('time').toLowerCase()+(TZ?' ('+TZ+')':''):'No, email only';
   const b=$('#apnext');b.disabled=true;b.textContent='Sending…';
-  try{const r=await fetch('https://formsubmit.co/ajax/chehelr963@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  try{const r=await fetch('https://formsubmit.co/ajax/chahalr963@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:(call?'CALL BOOKED + ':'')+'New Clarivo application: '+data.show,_template:'table',_captcha:'false','Show':data.show,'Sells':data.sells,'Posts long videos':data.often,'Budget':data.budget,'Start':data.start,'Name':data.name,'Email':data.email,'Call':data.call})});
     const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0;
     if(call)$('#donemsg').innerHTML='Your call request is in for <b>'+g('day')+', '+g('time').toLowerCase()+'</b>.<br>We\'ll email you the invite within 24 hours.';
     show(qs.length-1);}
-  catch(_){b.disabled=false;b.textContent=call?'Book & send':'Send';$('#aperr').textContent='Something went wrong. Please try again, or email chehelr963@gmail.com.';}});
+  catch(_){b.disabled=false;b.textContent=call?'Book & send':'Send';$('#aperr').textContent='Something went wrong. Please try again, or email chahalr963@gmail.com.';}});
 
 function buildAll(){buildTree();buildJourney();jTarget();}
 addEventListener('resize',buildAll);
