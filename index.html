@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarivo</title>
+<meta name="description" content="We turn your long videos into short clips that bring you buyers. For coaches, educators and founders who teach.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#24142B;--plum2:#1C0F22;--bone:#EEE8DD;--mauve:#8E7A92;--hi:#DDF247;--lime:#96AC00;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--plum);color:var(--bone);font-family:Optima,"Optima Nova",Belleza,Candara,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+/* wordmark: dotless i + glowing dot */
+.wm{position:relative;display:inline-block;letter-spacing:.01em}
+.wm .i{position:relative;display:inline-block}
+.wm .i::after{transition:.4s;content:"";position:absolute;left:50%;top:.08em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--hi);box-shadow:0 0 .35em .08em rgba(221,242,71,.55)}
+.wm.light .i::after{background:var(--lime);box-shadow:0 0 .3em .05em rgba(150,172,0,.4)}
+nav{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:26px 5vw;z-index:20;transition:background .6s,backdrop-filter .6s}
+nav.solid{background:rgba(36,20,43,.94);backdrop-filter:blur(14px)}
+nav .wm{font-size:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(238,232,221,.35);border-radius:40px;padding:10px 20px;font-size:15px;transition:all .5s var(--ease)}
+.btn:hover{border-color:var(--hi);color:var(--hi)}
+.btn .d{width:6px;height:6px;border-radius:50%;background:var(--hi);box-shadow:0 0 10px var(--hi)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+/* phone */
+.phone{position:relative;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(238,232,221,.12)}
+.phone video,.phone img{display:block;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(36,20,43,.6);backdrop-filter:blur(6px);border:1px solid rgba(238,232,221,.25);display:grid;place-items:center;cursor:pointer;transition:.4s}
+.snd svg{width:15px;height:15px}
+.snd.on{border-color:var(--hi)}
+.light-hero{background:var(--bone);color:var(--plum);min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;padding:120px 6vw 60px}
+.light-hero h1{font-weight:400;font-size:clamp(36px,4.3vw,64px);line-height:1.12}
+.light-hero h1 span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.light-hero.on h1 span{opacity:1;transform:none;filter:none}
+.light-hero .sub{margin-top:26px;color:#6f6274;font-size:clamp(17px,1.4vw,21px)}
+.light-hero .cta{margin-top:40px;display:inline-flex;gap:10px;align-items:center;background:var(--plum);color:var(--bone);border-radius:40px;padding:16px 28px;font-size:17px;transition:.5s var(--ease)}
+.light-hero .cta:hover{color:var(--hi)}
+.hg{position:relative;height:440px}
+.hg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hg .epi{position:absolute;left:0;top:40px;width:68%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(36,20,43,.45);opacity:0;transform:translateY(20px);transition:1.2s .6s var(--ease)}
+.hg .epi img{width:100%;height:100%;object-fit:cover}
+.hg .cl{position:absolute;right:0;top:0;width:25%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(36,20,43,.5);opacity:0;transform:scale(.9);transition:1.2s 2.4s var(--ease)}
+.hg .cl video{width:100%;height:100%;object-fit:cover}
+.hg .lab{position:absolute;font-size:14px;color:#6f6274;opacity:0;transition:1s 1.4s}
+.light-hero.on .epi,.light-hero.on .cl,.light-hero.on .lab{opacity:1;transform:none}
+.hg .wire{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s 1.3s cubic-bezier(.3,.6,.2,1)}
+.light-hero.on .wire{stroke-dashoffset:0}
+nav.onlight{color:var(--plum)}nav.onlight .wm .i::after{background:var(--lime);box-shadow:0 0 .3em .05em rgba(150,172,0,.4)}nav.onlight .btn{border-color:rgba(36,20,43,.4)}
+.bridge{height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw}
+.bridge h2{font-weight:400;font-size:clamp(34px,5vw,70px);line-height:1.12}
+.bridge h2 em{font-style:normal;color:var(--hi)}
+/* clips: frozen until clicked */
+.buyers .sub{color:var(--mauve);font-size:16px;margin:-8px 0 22px;min-height:22px}
+.pair .phone{cursor:pointer;transition:transform .7s var(--ease),box-shadow .7s,filter .7s;filter:saturate(.85) brightness(.88)}
+.pair .phone:hover{filter:none}
+.pair .phone .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(36,20,43,.55);backdrop-filter:blur(6px);border:1px solid rgba(238,232,221,.4);display:grid;place-items:center;transition:.5s}
+.pair .phone .play::after{content:"";border-left:13px solid var(--bone);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.pair .phone.live{transform:scale(1.32);z-index:5;filter:none;box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px var(--hi)}
+.pair .phone.live .play{opacity:0}
+.group{position:relative}
+/* AI vs us */
+.vs{padding:20vh 6vw;text-align:center}
+.vs h2{font-weight:400;font-size:clamp(32px,4vw,58px)}
+.vs h2 em{font-style:normal;color:var(--hi)}
+.vs .cols{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:980px;margin:9vh auto 0;text-align:left}
+.vs .col h4{font-weight:400;font-size:15px;letter-spacing:.12em;color:var(--mauve);margin-bottom:22px}
+.vs .col.us h4{color:var(--hi)}
+.vs .slot{aspect-ratio:9/16;max-width:220px;border-radius:18px;border:1px dashed rgba(238,232,221,.25);display:grid;place-items:center;color:var(--mauve);font-size:14px;margin-bottom:28px;overflow:hidden}
+.vs .slot img{width:100%;height:100%;object-fit:cover}
+.vs .vsp{max-width:230px;margin-bottom:18px}.vs .vsp .phone{aspect-ratio:9/16;border-radius:18px}.vs .vsp .phone.live{transform:scale(1.12)}.vs .note{color:var(--mauve);font-size:14px;line-height:1.5;margin-bottom:26px;max-width:320px}
+.vs li{list-style:none;padding:14px 0;border-top:1px solid rgba(238,232,221,.1);font-size:18px;color:var(--mauve)}
+.vs .us li{color:var(--bone)}
+/* doubts */
+.doubts{padding:20vh 6vw;background:var(--plum2)}
+.doubts h2{font-weight:400;font-size:clamp(30px,3.6vw,52px);max-width:900px;margin:0 auto 8vh;text-align:center}
+.dgroup{max-width:860px;margin:0 auto 6vh}
+.dgroup h5{font-weight:400;font-size:14px;letter-spacing:.14em;color:var(--mauve);margin-bottom:10px}
+details{border-top:1px solid rgba(238,232,221,.12)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-size:clamp(19px,1.6vw,24px);display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--mauve);flex:none;margin-top:10px;transition:.4s}
+details[open] summary::after{background:var(--hi);border-color:var(--hi);box-shadow:0 0 12px var(--hi)}
+details p{color:var(--mauve);font-size:18px;line-height:1.6;padding:0 0 24px;max-width:680px}
+.method{font-size:14px;letter-spacing:.16em;color:var(--hi);margin-bottom:18px}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 6vw 60px;text-align:center;position:relative}
+.hero .phone{width:min(300px,62vw);aspect-ratio:9/16;opacity:0;transform:translateY(40px) scale(.94);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease)}
+.hero.on .phone{opacity:1;transform:none}
+.hero h1{font-weight:400;font-size:clamp(32px,4.4vw,60px);line-height:1.12;margin-top:46px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.hero.on h1 span{opacity:1;transform:none;filter:none}
+.hero .credit{margin-top:16px;color:var(--mauve);font-size:13px;letter-spacing:.04em;opacity:0;transition:opacity 1.4s 1.8s}
+.hero.on .credit{opacity:1}
+.halo{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(221,242,71,.08),transparent 60%);top:18%;left:50%;transform:translateX(-50%);pointer-events:none}
+/* TREE (sticky, scroll-driven) */
+.tree{height:260vh;background:var(--plum2);position:relative}
+.tree .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.tree h2{position:absolute;left:6vw;top:13vh;font-weight:400;font-size:clamp(28px,3vw,42px)}
+.tree h2 em{font-style:normal;color:var(--mauve)}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.tree .ep{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.tree .ep img{width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.tree .eplab{position:absolute;color:var(--mauve);font-size:14px;letter-spacing:.04em}
+.tree .mini{position:absolute;aspect-ratio:9/16;border-radius:12px;overflow:hidden;opacity:0;transform:scale(.85);transition:opacity .9s var(--ease),transform .9s var(--ease);box-shadow:0 0 0 1px rgba(238,232,221,.15)}
+.tree .mini.on{opacity:1;transform:none}
+.tree .mini img{width:100%;height:100%;object-fit:cover}
+.tree .out{position:absolute;font-size:clamp(18px,1.7vw,26px);opacity:0;transform:translateX(-12px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.tree .out.on{opacity:1;transform:none}
+.tree .ts{position:absolute;color:var(--hi);font-size:13px;letter-spacing:.06em;opacity:0;transition:opacity .6s}
+.tree .ts.on{opacity:1}
+/* PROCESS */
+.pintro{height:80vh;display:flex;flex-direction:column;justify-content:center;padding:0 9vw}
+.pintro h2{font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.15}
+.pintro p{margin-top:22px;color:var(--mauve);font-size:clamp(16px,1.4vw,20px)}
+.journey{position:relative;height:500vh}
+.journey svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.step{position:absolute;width:min(380px,38vw);opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.step.on{opacity:1;transform:none}
+.step .n{font-size:14px;letter-spacing:.12em;color:var(--mauve)}
+.step h3{font-weight:400;font-size:clamp(28px,2.8vw,40px);margin:8px 0 10px}
+.step p{color:var(--mauve);font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.step.key .n,.step.key h3{color:var(--hi)}
+.step.key .yours{display:inline-block;margin-top:14px;font-size:13px;letter-spacing:.1em;color:var(--plum);background:var(--hi);padding:5px 12px;border-radius:20px}
+.art{position:absolute;width:min(360px,25vw);opacity:0;transform:scale(.96);transition:opacity 1.2s .25s var(--ease),transform 1.2s .25s var(--ease)}
+.art.on{opacity:1;transform:none}
+.art svg{width:100%;height:auto;overflow:visible}
+.art .dr{stroke-dasharray:var(--l,400);stroke-dashoffset:var(--l,400);transition:stroke-dashoffset 1.8s .5s cubic-bezier(.3,.6,.2,1)}
+.art.on .dr{stroke-dashoffset:0}
+.art .pop{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .6s,transform .8s cubic-bezier(.2,1.6,.4,1)}
+.art.on .pop{opacity:1;transform:none}
+.art.on .pop.d1{transition-delay:.9s}.art.on .pop.d2{transition-delay:1.2s}.art.on .pop.d3{transition-delay:1.5s}.art.on .pop.d4{transition-delay:1.8s}
+.art .grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.2s var(--ease)}
+.art.on .grow{transform:none}
+.art.on .grow.g2{transition-delay:.3s}.art.on .grow.g3{transition-delay:.6s}.art.on .grow.g4{transition-delay:.9s}
+.art .fade{opacity:0;transition:opacity 1.2s .4s}.art.on .fade{opacity:1}
+@keyframes soft{0%,100%{opacity:.08}50%{opacity:.22}}
+.soft{animation:soft 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.9}}
+.breathe{animation:breathe 2.6s ease-in-out infinite}
+/* BUYERS */
+.buyers{padding:18vh 6vw 20vh;background:var(--plum2)}
+.buyers h2{font-weight:400;font-size:clamp(28px,3vw,42px);margin-bottom:9vh}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.group h4{font-weight:400;font-size:20px;color:var(--mauve);letter-spacing:.04em;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.group h4::before{content:"";width:28px;height:1px;background:var(--mauve)}
+.pair{display:flex;gap:14px}
+.pair .phone{flex:1;aspect-ratio:9/16;border-radius:18px}
+.group.reveal:nth-child(2){transition-delay:.15s}.group.reveal:nth-child(3){transition-delay:.3s}
+/* OFFER */
+.offer{background:var(--bone);color:var(--plum);text-align:center;padding:22vh 8vw}
+.offer h2{font-weight:400;font-size:clamp(32px,4vw,56px);line-height:1.15}
+.offer .g{max-width:620px;margin:30px auto 0;color:#5a4e5f;font-size:clamp(17px,1.4vw,21px);line-height:1.6}
+.offer .line{width:0;height:1px;background:var(--plum);opacity:.25;margin:48px auto;transition:width 1.6s var(--ease)}
+.offer .line.on{width:120px}
+.offer .price{font-size:24px}
+.offer .btn{margin-top:36px;background:var(--plum);color:var(--bone);border-color:var(--plum);padding:16px 30px;font-size:17px}
+.offer .btn:hover{color:var(--hi)}
+footer{display:flex;justify-content:space-between;align-items:center;padding:60px 5vw}
+footer .wm{font-size:22px}
+footer small{color:var(--mauve)}
+@media (max-width:760px){
+  .light-hero{grid-template-columns:1fr}.hg{height:360px}.vs .cols{grid-template-columns:1fr}
+
+  .groups{grid-template-columns:1fr;gap:12vh}
+  .step{width:72vw}.art{width:70vw}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><span class="wm">Clar<span class="i">ı</span>vo</span><a class="btn" href="#offer"><span class="d"></span>Apply</a></nav>
+
+<!-- 1 HERO (light, clear) -->
+<section class="light-hero" id="hero">
+  <div>
+    <h1 id="h1">We turn your long videos into short clips that bring you buyers.</h1>
+    <p class="sub">For coaches, educators and founders who teach.</p>
+    <a class="cta" href="#clips">See the clips</a>
+  </div>
+  <div class="hg">
+    <div class="epi"><img src="media/ep.jpg" alt=""></div>
+    <div class="lab" id="eplab2" style="left:0">your 90-minute episode</div>
+    <svg></svg>
+    <div class="cl"><video src="media/01-Perform.mp4" poster="media/perform-3.jpg" muted playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="bridge reveal"><h2>Your best teaching,<br><em>turned into buyers.</em></h2></section>
+
+<!-- 2 TREE -->
+<section class="tree" id="tree">
+  <div class="stick" id="stick">
+    <h2>One episode.<br><em>Many buyers.</em></h2>
+    <svg id="tsvg"></svg>
+    <div class="ep" id="ep"><img src="media/ep.jpg" alt=""></div>
+    <div class="eplab" id="eplab">1 episode · 1:32:10</div>
+  </div>
+</section>
+
+<!-- 4 CLIPS -->
+<section class="buyers" id="clips">
+  <h2 class="reveal">Made for people who teach.</h2>
+  <div class="groups">
+    <div class="group reveal"><h4>Coaches</h4><p class="sub">Clips that fill your program.</p><div class="pair"><div class="phone" data-id="v1"><video id="v1" src="media/07-Energy-Blueprint.mp4" poster="media/post-07-Energy-Blueprint.jpg" playsinline preload="none"></video><div class="play"></div></div><div class="phone" data-id="v2"><video id="v2" src="media/08-ChooseFI.mp4" poster="media/post-08-ChooseFI.jpg" playsinline preload="none"></video><div class="play"></div></div></div></div>
+    <div class="group reveal"><h4>Educators</h4><p class="sub">Clips that grow your members.</p><div class="pair"><div class="phone" data-id="v3"><video id="v3" src="media/06-Kitces.mp4" poster="media/post-06-Kitces.jpg" playsinline preload="none"></video><div class="play"></div></div><div class="phone" data-id="v4"><video id="v4" src="media/09-TWIML.mp4" poster="media/post-09-TWIML.jpg" playsinline preload="none"></video><div class="play"></div></div></div></div>
+    <div class="group reveal"><h4>Founders &amp; money</h4><p class="sub">Clips that bring you clients.</p><div class="pair"><div class="phone" data-id="v5"><video id="v5" src="media/04-Investors-Podcast.mp4" poster="media/post-04-Investors-Podcast.jpg" playsinline preload="none"></video><div class="play"></div></div><div class="phone" data-id="v6"><video id="v6" src="media/10-CXOTalk.mp4" poster="media/post-10-CXOTalk.jpg" playsinline preload="none"></video><div class="play"></div></div></div></div>
+  </div>
+</section>
+
+<!-- AI vs US -->
+<section class="vs">
+  <h2 class="reveal">AI finds clips.<br><em>We find buyers.</em></h2>
+  <div class="cols">
+    <div class="col reveal"><h4>AN AUTOMATIC PICK</h4><div class="pair vsp"><div class="phone" data-id="va"><video id="va" src="media/ai-pick.mp4" poster="media/post-ai-pick.jpg" playsinline preload="none"></video><div class="play"></div></div></div><p class="note">Same episode. The loudest 30 seconds, auto-captioned, the way AI tools pick.</p>
+      <ul><li>Starts mid-sentence, wanders off</li><li>Picks the loudest moment</li><li>Chases views</li><li>No path to your offer</li><li>You still sort, fix and post</li></ul></div>
+    <div class="col us reveal"><h4>CLARIVO</h4><div class="pair vsp"><div class="phone" data-id="vb"><video id="vb" src="media/01-Perform.mp4" poster="media/perform-3.jpg" playsinline preload="none"></video><div class="play"></div></div></div><p class="note">Same episode. The moment that sells his program, with a clear promise up top.</p>
+      <ul><li>Picks the moment that sells your offer</li><li>Measured in buyers</li><li>Every clip points to what you sell</li><li>You just approve</li></ul></div>
+  </div>
+</section>
+
+<!-- 3 PROCESS -->
+<section class="pintro reveal">
+  <div class="method">THE BUYER MOMENT METHOD</div>
+  <h2>From day one<br>to buyers.</h2>
+  <p>Six steps. Your only job is one of them.</p>
+</section>
+<section class="journey" id="journey">
+  <svg class="path">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7A92"/><stop offset="1" stop-color="#EEE8DD"/></linearGradient>
+      <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <path id="ghost" fill="none" stroke="#EEE8DD" stroke-opacity=".07" stroke-width="1.5" stroke-dasharray="2 7"/>
+    <path id="line" fill="none" stroke="url(#g)" stroke-width="1.6" stroke-linecap="round"/>
+    <g id="nodes"></g>
+    <circle id="haloHead" r="16" fill="#DDF247" opacity=".35" filter="url(#glow)"/>
+    <circle id="head" r="5" fill="#DDF247"/>
+  </svg>
+  <div class="step"><div class="n">01</div><h3>Know your buyer</h3><p>Who watches you, what you sell, and what makes them buy.</p></div>
+  <div class="step"><div class="n">02</div><h3>Map your episodes</h3><p>We mark every moment that sells. Not the loudest. The ones that convert.</p></div>
+  <div class="step"><div class="n">03</div><h3>Cut for your buyer</h3><p>A hook in the first second, calm captions, and a clear path to your offer.</p></div>
+  <div class="step key"><div class="n">04</div><h3>You approve</h3><p>One tap. Or ask for changes.</p><span class="yours">YOUR ONLY STEP</span></div>
+  <div class="step"><div class="n">05</div><h3>Ready to post</h3><p>Titles, captions and a posting plan, delivered.</p></div>
+  <div class="step"><div class="n">06</div><h3>Measure, sharpen</h3><p>Every month: what brought buyers. Then more of exactly that.</p></div>
+</section>
+
+<!-- DOUBTS -->
+<section class="doubts">
+  <h2 class="reveal">Every reason to wait,<br>answered.</h2>
+  <div class="dgroup reveal"><h5>IS IT EVEN WORTH IT?</h5><details><summary>“Clips get views, not sales.”</summary><p>We pick moments that sell your offer, not moments that go viral. Every clip points to what you sell.</p></details><details><summary>“My buyers aren't on Shorts.”</summary><p>Shorts are where new buyers find you. Your long episodes stay exactly as they are.</p></details></div>
+  <div class="dgroup reveal"><h5>WILL IT WORK FOR ME?</h5><details><summary>“An AI tool does this for $20.”</summary><p>AI picks the loudest moment. We pick the one that sells. See them side by side above.</p></details><details><summary>“I tried Shorts. Nothing happened.”</summary><p>That's why your second month is free if our clips don't beat your current Shorts.</p></details><details><summary>“You don't know my niche.”</summary><p>Step one is learning your buyer. And you've already seen a clip made for your show.</p></details><details><summary>“It'll look cheap, or like AI.”</summary><p>Every show gets its own look. Nothing goes out without your yes.</p></details><details><summary>“You'll take me out of context.”</summary><p>We never change what you meant. You approve every clip.</p></details><details><summary>“You're one person. What if you vanish?”</summary><p>Fixed delivery days, month to month. If we slip, you walk.</p></details></div>
+  <div class="dgroup reveal"><h5>HOW LONG UNTIL IT WORKS?</h5><details><summary>“When do I see results?”</summary><p>First clips land within days of your next episode. Your month-one report tells you if it's working.</p></details><details><summary>“Onboarding takes forever.”</summary><p>A 60-second application, then one call. That's it.</p></details></div>
+  <div class="dgroup reveal"><h5>HOW MUCH WORK IS THIS FOR ME?</h5><details><summary>“I have no time to manage this.”</summary><p>Your only job is one tap: approve.</p></details><details><summary>“I still have to post them.”</summary><p>Titles, captions and a posting plan arrive ready to paste.</p></details><details><summary>“A freelancer is cheaper.”</summary><p>A freelancer cuts what you point at. We find what sells, cut it, and measure it, for less than one hire.</p></details></div>
+  <div class="dgroup reveal"><h5>WHAT IF IT GOES WRONG?</h5><details><summary>“Too expensive.”</summary><p>One sale of your course or program covers the month.</p></details><details><summary>“Locked into a contract?”</summary><p>Month to month. Leave any time.</p></details><details><summary>“What if I hate a clip?”</summary><p>We change it until you approve it.</p></details><details><summary>“Who owns the clips?”</summary><p>You do. Every file is yours.</p></details></div>
+</section>
+
+<!-- 5 OFFER -->
+<section class="offer" id="offer">
+  <h2 class="reveal">Clips that bring you buyers,<br>every month.</h2>
+  <p class="g reveal">Post every clip we send. If they don't beat your current Shorts, your second month is on us.</p>
+  <div class="line" id="oline"></div>
+  <div class="price reveal">Starting from $500 / month</div>
+  <a class="btn reveal" href="#"><span class="d"></span>Apply in 60 seconds</a>
+</section>
+
+<footer><span class="wm">Clar<span class="i">ı</span>vo</span><small>© 2026 Clarivo</small></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const B='#EEE8DD',M='#8E7A92',H='#DDF247',P='#24142B';
+const muteIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#EEE8DD" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
+const sndIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#DDF247" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>';
+/* hero: words rise, then the clip plays silently once it appears */
+const h1=$('#h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span style="transition-delay:${.3+i*.07}s">${w}</span>`).join(' ');
+requestAnimationFrame(()=>setTimeout(()=>{$('#hero').classList.add('on');setTimeout(()=>{const v=$('.hg video');v.loop=true;v.play().catch(()=>{})},2600)},120));
+function heroWire(){const g=$('.hg'),r=g.getBoundingClientRect(),e=$('.hg .epi').getBoundingClientRect(),c=$('.hg .cl').getBoundingClientRect();
+  $('#eplab2').style.top=(e.bottom-r.top+12)+'px';const x1=e.left-r.left+e.width*.55,y1=e.bottom-r.top,x2=c.left-r.left,y2=c.top-r.top+c.height*.55,my=y1+40;
+  $('.hg svg').innerHTML=`<path class="wire" d="M${x1},${y1} V${my+16} H${x2-30} V${y2} H${x2}" fill="none" stroke="#96AC00" stroke-width="1.6"/><circle cx="${x1}" cy="${my+16}" r="6" fill="#96AC00"/><circle cx="${x1}" cy="${my+16}" r="16" fill="#96AC00" opacity=".18"/>`;}
+heroWire();addEventListener('resize',heroWire);
+
+/* clips: frozen until clicked; clicked one grows and speaks, the rest stop */
+$$('.pair .phone').forEach(ph=>ph.addEventListener('click',()=>{const v=ph.querySelector('video'),was=ph.classList.contains('live');
+  $$('.pair .phone').forEach(o=>{o.classList.remove('live');const x=o.querySelector('video');x.pause();x.muted=true;});
+  if(!was){ph.classList.add('live');v.muted=false;v.currentTime=v.currentTime||0;v.play().catch(()=>{});}}));
+
+/* generic reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});
+$$('.reveal,#oline').forEach(el=>io.observe(el));
+
+/* nav: dark text on light sections */
+function navTone(){const n=$('#nav');n.classList.toggle('solid',scrollY>innerHeight*.6&&scrollY<$('#offer').offsetTop-80);
+  n.classList.toggle('onlight',scrollY<innerHeight*.6||scrollY>=$('#offer').offsetTop-80);}
+addEventListener('scroll',navTone,{passive:true});navTone();
+
+/* ===== TREE: scroll-driven branches ===== */
+const T=$('#tree'),tsvg=$('#tsvg'),NS='http://www.w3.org/2000/svg';
+let tParts=[];
+function buildTree(){
+  const w=innerWidth,h=innerHeight,mob=w<760;
+  const ep=$('#ep'),ew=mob?w*.8:Math.min(w*.34,520),eh=ew*9/16,ex=mob?w*.1:w*.06,ey=mob?h*.24:h*.42;
+  Object.assign(ep.style,{left:ex+'px',top:ey+'px',width:ew+'px',height:eh+'px'});
+  Object.assign($('#eplab').style,{left:ex+'px',top:(ey+eh+14)+'px'});
+  tsvg.innerHTML='';$$('.tree .mini,.tree .out,.tree .ts').forEach(e=>e.remove());tParts=[];
+  const sx=mob?ex+ew/2:ex+ew,sy=mob?ey+eh+46:ey+eh/2,fx=mob?ex+ew/2:w*.47;
+  const rows=mob?[h*.64,h*.76,h*.88]:[h*.24,h*.5,h*.76];
+  const srcs=['media/perform-3.jpg','media/perform-22.jpg','media/perform-30.jpg'],outs=['Course sale','New subscriber','Booked call'],ts=['14:05','26:28','58:40'];
+  const trunk=document.createElementNS(NS,'path');trunk.setAttribute('d',mob?`M${sx},${sy} V${sy+20}`:`M${sx},${sy} H${fx}`);trunk.setAttribute('stroke',M);trunk.setAttribute('stroke-width','1.6');trunk.setAttribute('fill','none');tsvg.appendChild(trunk);
+  const tl=trunk.getTotalLength();trunk.style.strokeDasharray=tl;tParts.push({el:trunk,len:tl,a:0,b:.18});
+  rows.forEach((ry,i)=>{
+    const nx=mob?w*.18:w*.6,px=mob?w*.26:w*.66,pw=mob?w*.14:Math.min(w*.07,100),ph=pw*16/9,ox=px+pw+40;
+    const br=document.createElementNS(NS,'path');br.setAttribute('d',mob?`M${fx},${sy+20} C${fx},${(sy+20+ry)/2} ${nx},${(sy+20+ry)/2} ${nx},${ry}`:`M${fx},${sy} C${fx+60},${sy} ${nx-90},${ry} ${nx},${ry}`);
+    br.setAttribute('stroke',M);br.setAttribute('stroke-width','1.6');br.setAttribute('fill','none');tsvg.appendChild(br);
+    const bl=br.getTotalLength();br.style.strokeDasharray=bl;const a=.18+i*.12;tParts.push({el:br,len:bl,a,b:a+.22});
+    const g=document.createElementNS(NS,'g');g.innerHTML=`<circle cx="${nx}" cy="${ry}" r="15" fill="${H}" class="soft"/><circle cx="${nx}" cy="${ry}" r="6" fill="${H}"/>`;g.style.opacity=0;g.style.transition='opacity .6s';tsvg.appendChild(g);
+    tParts.push({dot:g,a:a+.22});
+    const link=document.createElementNS(NS,'path');link.setAttribute('d',mob?'':`M${nx+8},${ry} H${px-10}`);link.setAttribute('stroke',H);link.setAttribute('stroke-width','1.4');tsvg.appendChild(link);
+    if(!mob){const ll=link.getTotalLength();link.style.strokeDasharray=ll;tParts.push({el:link,len:ll,a:a+.25,b:a+.33});}
+    const t=document.createElement('div');t.className='ts';t.textContent=ts[i];Object.assign(t.style,{left:(nx-18)+'px',top:(ry-34)+'px'});$('#stick').appendChild(t);tParts.push({cls:t,a:a+.22});
+    const m=document.createElement('div');m.className='mini';m.innerHTML=`<img src="${srcs[i]}" alt="">`;Object.assign(m.style,{left:px+'px',top:(ry-ph/2)+'px',width:pw+'px'});$('#stick').appendChild(m);tParts.push({cls:m,a:a+.33});
+    const link2=document.createElementNS(NS,'path');link2.setAttribute('d',`M${px+pw+8},${ry} H${ox-10}`);link2.setAttribute('stroke',H);link2.setAttribute('stroke-width','1.4');tsvg.appendChild(link2);
+    const l2=link2.getTotalLength();link2.style.strokeDasharray=l2;tParts.push({el:link2,len:l2,a:a+.38,b:a+.44});
+    const o=document.createElement('div');o.className='out';o.textContent=outs[i];Object.assign(o.style,{left:ox+'px',top:(ry-16)+'px'});$('#stick').appendChild(o);tParts.push({cls:o,a:a+.44});
+  });
+  treeTick();
+}
+function treeTick(){
+  const r=T.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))*1.05;
+  tParts.forEach(x=>{
+    if(x.el){const k=Math.min(1,Math.max(0,(p-x.a)/(x.b-x.a)));x.el.style.strokeDashoffset=x.len*(1-k);}
+    else if(x.dot){x.dot.style.opacity=p>=x.a?1:0}
+    else if(x.cls){x.cls.classList.toggle('on',p>=x.a)}
+  });
+}
+addEventListener('scroll',treeTick,{passive:true});
+
+/* ===== PROCESS: wavy line that draws with scroll ===== */
+const J=$('#journey'),line=$('#line'),ghost=$('#ghost'),head=$('#head'),halo=$('#haloHead'),nodesG=$('#nodes'),steps=$$('.step');
+let pts=[],L=0,nodeEls=[],stepLen=[];
+const ART=[
+`<svg viewBox="0 0 300 200">${Array.from({length:28},(_,i)=>{const x=30+(i%7)*36+(Math.floor(i/7)%2)*18,y=40+Math.floor(i/7)*36;return i===17?'':`<circle class="pop d${1+i%3}" cx="${x}" cy="${y}" r="5" fill="none" stroke="${M}" stroke-width="1.4"/>`}).join('')}
+ <circle class="pop d3" cx="156" cy="112" r="7" fill="${H}"/><circle class="breathe" cx="156" cy="112" r="16" fill="none" stroke="${H}" stroke-width="1"/>
+ <path class="dr" style="--l:120" d="M156 112 C190 150 230 150 252 176" fill="none" stroke="${H}" stroke-width="1.4"/>
+ <rect class="pop d4" x="214" y="176" width="78" height="24" rx="12" fill="none" stroke="${B}" stroke-width="1.2"/><text class="pop d4" x="253" y="192" text-anchor="middle" fill="${B}" font-size="11" font-family="Optima, Belleza, sans-serif">your course</text></svg>`,
+`<svg viewBox="0 0 300 200"><image class="fade" href="media/ep.jpg" x="1" y="31" width="298" height="138" preserveAspectRatio="xMidYMid slice" opacity=".5" clip-path="inset(0 round 10px)"/>
+ <path class="dr" style="--l:300" d="M0 186 H300" stroke="${M}" stroke-width="1.4"/>
+ ${[20,45,62,90,118,140,170,196,220,248,275].map((x,i)=>`<line class="pop d${1+i%2}" x1="${x}" y1="181" x2="${x}" y2="191" stroke="${M}"/>`).join('')}
+ ${[62,170,248].map((x,i)=>`<circle class="pop d${2+i}" cx="${x}" cy="186" r="6" fill="${H}"/><circle class="breathe" cx="${x}" cy="186" r="13" fill="none" stroke="${H}"/>`).join('')}</svg>`,
+`<svg viewBox="0 0 300 220"><image href="media/ep.jpg" x="0" y="50" width="200" height="112" opacity=".35" preserveAspectRatio="xMidYMid slice"/>
+ <rect x="0" y="50" width="200" height="112" fill="none" stroke="${M}" stroke-opacity=".5"/>
+ <rect class="dr" style="--l:330" x="72" y="50" width="56" height="112" fill="none" stroke="${H}" stroke-width="1.4"/>
+ <path class="dr" style="--l:120" d="M130 106 H206" fill="none" stroke="${H}" stroke-width="1.2" stroke-dasharray="3 4"/>
+ <g class="pop d3"><rect x="210" y="6" width="90" height="160" rx="12" fill="${P}" stroke="${B}" stroke-width="1.2"/>
+ <image href="media/perform-22.jpg" x="214" y="10" width="82" height="152" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 9px)"/></g>
+ <text class="pop d4" x="255" y="190" text-anchor="middle" fill="${M}" font-size="11" font-family="Optima, Belleza, sans-serif">→ link to your offer</text></svg>`,
+`<svg viewBox="0 0 300 230"><g class="pop d1"><rect x="100" y="0" width="100" height="178" rx="13" fill="${P}" stroke="${B}" stroke-width="1.2"/>
+ <image href="media/perform-3.jpg" x="104" y="4" width="92" height="170" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 10px)"/></g>
+ <circle class="breathe" cx="150" cy="206" r="24" fill="none" stroke="${H}" stroke-width="1"/>
+ <circle class="pop d3" cx="150" cy="206" r="15" fill="${H}"/>
+ <path class="dr" style="--l:30" d="M143 206 l5 5 l9 -10" fill="none" stroke="${P}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+`<svg viewBox="0 0 300 200">${[['Title','M20 0 h120'],['Caption','M20 0 h150 M20 12 h90'],['Plan','']].map((c,i)=>`<g class="pop d${i+1}" transform="translate(${20+i*18},${20+i*52})">
+ <rect width="230" height="44" rx="10" fill="${P}" stroke="${i===2?H:M}" stroke-width="1.2"/>
+ <text x="14" y="27" fill="${i===2?H:B}" font-size="12" font-family="Optima, Belleza, sans-serif">${c[0]}</text>
+ ${i<2?`<path d="${c[1]}" transform="translate(52,19)" stroke="${M}" stroke-width="2" stroke-linecap="round"/>`:[0,1,2,3,4,5,6].map(k=>`<rect x="${70+k*20}" y="14" width="13" height="13" rx="3" fill="${[1,3,5].includes(k)?H:'none'}" stroke="${M}"/>`).join('')}</g>`).join('')}</svg>`,
+`<svg viewBox="0 0 300 200">${[40,64,58,96,130].map((h,i)=>`<rect class="grow g${1+i%4}" x="${30+i*44}" y="${170-h}" width="24" height="${h}" rx="5" fill="${i===4?H:'none'}" stroke="${i===4?H:M}" stroke-width="1.2"/>`).join('')}
+ <path class="dr" style="--l:300" d="M42 120 C90 110 140 90 230 34" fill="none" stroke="${B}" stroke-width="1.2"/>
+ <path class="dr" style="--l:260" d="M270 40 C300 120 200 200 80 190" fill="none" stroke="${M}" stroke-width="1" stroke-dasharray="3 5"/>
+ <path d="M0 172 H300" stroke="${M}" stroke-opacity=".4"/></svg>`];
+const arts=steps.map((s,i)=>{const a=document.createElement('div');a.className='art';a.innerHTML=ART[i];J.appendChild(a);return a;});
+function lenAtY(y){let lo=0,hi=L;for(let k=0;k<30;k++){const m=(lo+hi)/2;line.getPointAtLength(m).y<y?lo=m:hi=m;}return lo;}
+function buildJourney(){
+  const w=J.clientWidth,h=J.clientHeight,mob=w<760,xs=mob?[.1,.1]:[.36,.64];
+  pts=[{x:w*.5,y:0}];steps.forEach((_,i)=>pts.push({x:w*xs[i%2],y:h*(.09+i*.155)}));pts.push({x:w*.5,y:h});
+  let d=`M${pts[0].x},${pts[0].y}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],my=(a.y+b.y)/2;d+=` C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`;}
+  line.setAttribute('d',d);ghost.setAttribute('d',d);L=line.getTotalLength();line.style.strokeDasharray=L;line.style.strokeDashoffset=L;
+  nodesG.innerHTML='';nodeEls=[];stepLen=[];
+  steps.forEach((s,i)=>{const p=pts[i+1],key=s.classList.contains('key');
+    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',key?8:6);
+    c.setAttribute('fill',P);c.setAttribute('stroke',key?H:M);c.setAttribute('stroke-width','1.6');c.style.transition='fill .8s';nodesG.appendChild(c);nodeEls.push(c);
+    const right=(i%2===0)||mob;s.style.top=(p.y-46)+'px';
+    s.style.left=mob?(p.x+30)+'px':(right?(p.x+48)+'px':(p.x-48-s.offsetWidth)+'px');s.style.textAlign=right?'left':'right';
+    const a=arts[i],aw=a.offsetWidth;
+    if(mob){a.style.left=(p.x+30)+'px';a.style.top=(p.y+s.offsetHeight-6)+'px';}
+    else{a.style.left=(right?(p.x-60-aw):(p.x+60))+'px';a.style.top=(p.y-aw*.33)+'px';}
+    stepLen.push(lenAtY(p.y));});
+}
+let cur=0,target=0;
+function jTarget(){const r=J.getBoundingClientRect(),y=innerHeight*.55-r.top;target=Math.max(0,Math.min(L,y<=0?0:lenAtY(y)));}
+function tick(){cur+=(target-cur)*.09;line.style.strokeDashoffset=L-cur;
+  const p=line.getPointAtLength(Math.max(cur,.01));head.setAttribute('cx',p.x);head.setAttribute('cy',p.y);halo.setAttribute('cx',p.x);halo.setAttribute('cy',p.y);
+  head.style.opacity=halo.style.opacity=(cur>2&&cur<L-2)?1:0;
+  steps.forEach((s,i)=>{const on=cur>=stepLen[i]-4;s.classList.toggle('on',on);arts[i].classList.toggle('on',on);
+    nodeEls[i].setAttribute('fill',on?(s.classList.contains('key')?H:B):P);});
+  requestAnimationFrame(tick);}
+addEventListener('scroll',jTarget,{passive:true});
+
+function buildAll(){buildTree();buildJourney();jTarget();}
+addEventListener('resize',buildAll);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(buildAll);
+buildAll();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
